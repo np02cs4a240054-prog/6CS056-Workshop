@@ -15,12 +15,33 @@ class CourseController extends Controller
         $user = $request->user();
 
         if ($user->role === 'admin') {
-            $courses = Course::all();
+            $courses = Course::latest()->get();
         } else {
-            $courses = $user->courses;
+            $courses = $user->courses()->latest()->get();
         }
 
         return view('course.list', compact('courses'));
+    }
+
+    // Workshop 5: Search courses
+    public function search(Request $request)
+    {
+        $search = $request->input('search', '');
+
+        $user = $request->user();
+
+        if ($user->role === 'admin') {
+            $query = Course::query();
+        } else {
+            $query = $user->courses();
+        }
+
+        $courses = $query
+            ->where('name', 'like', '%' . $search . '%')
+            ->latest()
+            ->get();
+
+        return response()->json($courses);
     }
 
     public function create()

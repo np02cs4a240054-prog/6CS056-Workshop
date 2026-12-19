@@ -9,20 +9,52 @@ use App\Http\Requests\UpdateStudentRequest;
 
 class StudentController extends Controller
 {
-    public function index(Request $request)
+    // Display the student page
+    public function index()
     {
-        $search = $request->search;
+        return view('student.index');
+    }
 
-        $students = Student::query()
-            ->when($search, function ($query, $search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('email', 'like', "%{$search}%");
-                });
-            })
+    // Workshop 5: Fetch student data with search and pagination
+    public function data(Request $request)
+    {
+        $search = $request->input('search', '');
+
+        $page = max(1, (int) $request->input('page', 1));
+
+        $perPage = 5;
+
+        $query = Student::query();
+
+        // Search by student name or email
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('email', 'like', '%' . $search . '%');
+            });
+        }
+
+        // Get total number of matching students
+        $total = $query->count();
+
+        // Calculate total pages
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
+        // Keep requested page within valid range
+        $page = min($page, $lastPage);
+
+        // Get students for the current page
+        $students = $query
+            ->orderBy('id', 'desc')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
             ->get();
 
-        return view('student.index', compact('students', 'search'));
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
     }
 
     public function create()
