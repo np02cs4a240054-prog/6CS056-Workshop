@@ -1,55 +1,65 @@
 
 @extends('layouts.app')
 
-@section('title', 'Create Course')
-
 @section('content')
-    <h1>Add New Course</h1>
+<div class="container">
+    <h1>Create New Course</h1>
 
-    @include('partials.errors')
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
 
     <form action="{{ route('courses.store') }}" method="POST">
         @csrf
 
-        <label>Course Name</label>
-        <input type="text" name="name" value="{{ old('name') }}">
-        <br><br>
+        <div class="mb-3">
+            <label>Course Name</label>
+            <input type="text" name="name" class="form-control"
+                   value="{{ old('name') }}" required>
+        </div>
 
-        <label>Description</label>
-        <textarea name="description">{{ old('description') }}</textarea>
-        <br><br>
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control">{{ old('description') }}</textarea>
+        </div>
 
-        <label>Duration (weeks)</label>
-        <input type="number" name="duration" value="{{ old('duration') }}">
-        <br><br>
+        <div class="mb-3">
+            <label>Duration</label>
+            <input type="number" name="duration" class="form-control"
+                   value="{{ old('duration') }}" min="1" required>
+        </div>
 
-        <label>Fee</label>
-        <input type="number" step="0.01" name="fee" value="{{ old('fee') }}">
-        <br><br>
+        <div class="mb-3">
+            <label>Fee</label>
+            <input type="number" name="fee" class="form-control"
+                   value="{{ old('fee') }}" min="0" max="99999999.99"
+                   step="0.01" required>
+        </div>
 
-        <label>Difficulty</label>
-        <select name="difficulty">
-            <option value="">Select Difficulty</option>
-            @foreach(['Easy', 'Medium', 'Hard'] as $level)
-                <option value="{{ $level }}"
-                    {{ old('difficulty') == $level ? 'selected' : '' }}>
-                    {{ $level }}
-                </option>
-            @endforeach
-        </select>
-        <br><br>
+        <div class="mb-3">
+            <label>Difficulty</label>
+            <select name="difficulty" class="form-control" required>
+                <option value="">Select Difficulty</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
 
-        <input type="hidden" name="is_active" value="0">
+        <div class="mb-3">
+            <label>
+                <input type="checkbox" name="is_active" value="1">
+                Active
+            </label>
+        </div>
 
-        <label>
-            <input type="checkbox" name="is_active" value="1"
-                {{ old('is_active', '1') == '1' ? 'checked' : '' }}>
-            Active
-        </label>
-
-        <br><br>
-
-        <button type="submit">Save Course</button>
-        <a href="{{ route('courses.index') }}">Cancel</a>
+        <button type="submit" class="btn btn-primary">
+            Create Course
+        </button>
     </form>
+</div>
 @endsection
