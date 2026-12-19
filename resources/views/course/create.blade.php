@@ -1,60 +1,65 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add New Course</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>Add New Course</h1>
-
-    <a href="/courses">Back to Courses</a>
+@section('content')
+<div class="container">
+    <h1>Create New Course</h1>
 
     @if ($errors->any())
-        <div style="color: red;">
+        <div class="alert alert-danger">
             @foreach ($errors->all() as $error)
                 <p>{{ $error }}</p>
             @endforeach
         </div>
     @endif
 
-    <form action="/courses" method="POST">
+    <form action="{{ route('courses.store') }}" method="POST">
         @csrf
 
-        <label>Course Name:</label><br>
-        <input type="text" name="name" value="{{ old('name') }}" required>
-        <br><br>
+        <div class="mb-3">
+            <label>Course Name</label>
+            <input type="text" name="name" class="form-control"
+                   value="{{ old('name') }}" required>
+        </div>
 
-        <label>Description:</label><br>
-        <textarea name="description">{{ old('description') }}</textarea>
-        <br><br>
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control">{{ old('description') }}</textarea>
+        </div>
 
-        <label>Duration (Weeks):</label><br>
-        <input type="number" name="duration" value="{{ old('duration') }}" min="1" required>
-        <br><br>
+        <div class="mb-3">
+            <label>Duration</label>
+            <input type="number" name="duration" class="form-control"
+                   value="{{ old('duration') }}" min="1" required>
+        </div>
 
-        <label>Fee:</label><br>
-        <input type="number" name="fee" step="0.01" value="{{ old('fee') }}" min="0" required>
-        <br><br>
+        <div class="mb-3">
+            <label>Fee</label>
+            <input type="number" name="fee" class="form-control"
+                   value="{{ old('fee') }}" min="0" max="99999999.99"
+                   step="0.01" required>
+        </div>
 
-        <label>Difficulty:</label><br>
-        <select name="difficulty" required>
-            <option value="">Select Difficulty</option>
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-        </select>
-        <br><br>
+        <div class="mb-3">
+            <label>Difficulty</label>
+            <select name="difficulty" class="form-control" required>
+                <option value="">Select Difficulty</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
 
-        <label>Status:</label><br>
-        <select name="is_active" required>
-            <option value="1">Active</option>
-            <option value="0">Inactive</option>
-        </select>
-        <br><br>
+        <div class="mb-3">
+            <label>
+                <input type="checkbox" name="is_active" value="1">
+                Active
+            </label>
+        </div>
 
-        <button type="submit">Create Course</button>
+        <button type="submit" class="btn btn-primary">
+            Create Course
+        </button>
     </form>
-
-</body>
-</html>
+</div>
+@endsection

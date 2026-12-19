@@ -1,63 +1,37 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Student</title>
-</head>
-<body>
 
-    <h1>Create Student</h1>
+@extends('layouts.app')
 
-    @if ($errors->any())
-        <div>
-            <strong>Please fix the following errors:</strong>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+@section('title', 'Create Student')
 
-    <form action="/students" method="POST">
+@section('content')
+    <h1>Create New Student</h1>
+
+    @include('partials.errors')
+
+    <form action="{{ route('students.store') }}" method="POST">
         @csrf
 
-        <div>
-            <label>Name:</label>
-            <input type="text" name="name" value="{{ old('name') }}">
-        </div>
+        <label>Name</label>
+        <input type="text" name="name" value="{{ old('name') }}">
+        <br><br>
 
-        <br>
+        <label>Email</label>
+        <input type="email" name="email" value="{{ old('email') }}">
+        <br><br>
 
-        <div>
-            <label>Email:</label>
-            <input type="email" name="email" value="{{ old('email') }}">
-        </div>
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ old('phone') }}">
+        <br><br>
 
-        <br>
+        <label>Address</label>
+        <textarea name="address">{{ old('address') }}</textarea>
+        <br><br>
 
-        <div>
-            <label>Phone:</label>
-            <input type="text" name="phone" value="{{ old('phone') }}">
-        </div>
+        <label>Date of Birth</label>
+        <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
+        <br><br>
 
-        <br>
-
-        <div>
-            <label>Address:</label>
-            <textarea name="address">{{ old('address') }}</textarea>
-        </div>
-
-        <br>
-
-        <div>
-            <label>Date of Birth:</label>
-            <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
-        </div>
-
-        <br>
-
-        <button type="submit">Create Student</button>
+        <button type="submit">Save Student</button>
+        <a href="{{ route('students.index') }}">Cancel</a>
     </form>
-
-</body>
-</html>
+@endsection

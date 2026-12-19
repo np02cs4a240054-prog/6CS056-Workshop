@@ -1,48 +1,42 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Student</title>
-</head>
-<body>
+@extends('layouts.app')
 
+@section('title', 'Edit Student')
+
+@section('content')
     <h1>Edit Student</h1>
 
-    <form action="/students/{{ $student->id }}" method="POST">
+    @include('partials.errors')
 
+    <form action="{{ route('students.update', $student) }}" method="POST">
         @csrf
         @method('PUT')
 
-        <label>Name:</label><br>
-        <input type="text" name="name"
-               value="{{ old('name', $student->name) }}" required>
+        <label>Name</label>
+        <input type="text" name="name" value="{{ old('name', $student->name) }}">
         <br><br>
 
-        <label>Email:</label><br>
-        <input type="email" name="email"
-               value="{{ old('email', $student->email) }}" required>
+        <label>Email</label>
+        <input type="email" name="email" value="{{ old('email', $student->email) }}">
         <br><br>
 
-        <label>Phone:</label><br>
-        <input type="text" name="phone"
-               value="{{ old('phone', $student->phone) }}" required>
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ old('phone', $student->phone) }}">
         <br><br>
 
-        <label>Address:</label><br>
+        <label>Address</label>
         <textarea name="address">{{ old('address', $student->address) }}</textarea>
         <br><br>
 
-        <label>Date of Birth:</label><br>
-        <input type="date" name="date_of_birth"
-               value="{{ old('date_of_birth', $student->date_of_birth) }}">
+        <label>Date of Birth</label>
+        <input
+            type="date"
+            name="date_of_birth"
+            value="{{ old('date_of_birth', $student->date_of_birth) }}"
+        >
         <br><br>
 
         <button type="submit">Update Student</button>
-
+        <a href="{{ route('students.index') }}">Cancel</a>
     </form>
-
-    <br>
-    <a href="/students">Back to Student Records</a>
-
-</body>
-</html>
+@endsection
