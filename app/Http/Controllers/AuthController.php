@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -24,11 +25,14 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+
+            // Regenerate session after successful login
             $request->session()->regenerate();
 
             return redirect()->intended(route('courses.index'));
         }
 
+        // Show error for invalid login
         throw ValidationException::withMessages([
             'email' => 'The provided credentials do not match our records.',
         ]);
@@ -49,15 +53,18 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
+        // Create user with hashed password and default role
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
-            'password' => $validated['password'],
+            'password' => Hash::make($validated['password']),
             'role' => 'user',
         ]);
 
+        // Automatically log in registered user
         Auth::login($user);
 
+        // Regenerate session
         $request->session()->regenerate();
 
         return redirect()->route('courses.index')
@@ -69,8 +76,10 @@ class AuthController extends Controller
     {
         Auth::logout();
 
+        // Invalidate session
         $request->session()->invalidate();
 
+        // Regenerate CSRF token
         $request->session()->regenerateToken();
 
         return redirect()->route('login')
