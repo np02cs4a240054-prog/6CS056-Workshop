@@ -1,94 +1,107 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Training Institute</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .container {
-            background: white;
-            padding: 30px;
-            width: 350px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
-        }
-
-        h2 { text-align: center; }
-
-        label {
-            display: block;
-            margin-top: 15px;
-        }
-
-        input {
-            width: 100%;
-            padding: 10px;
-            margin-top: 6px;
-            box-sizing: border-box;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 20px;
-            background: #16a34a;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .error { color: red; }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-    <div class="container">
-        <h2>Create Account</h2>
+
+<body class="flex min-h-screen items-center justify-center bg-gray-100 px-4 py-8">
+
+    <div class="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-lg sm:p-8">
+
+        <div class="mb-6 text-center">
+            <h1 class="text-2xl font-bold text-gray-800">Training Institute</h1>
+            <h2 class="mt-2 text-lg font-semibold text-gray-700">Create Account</h2>
+            <p class="mt-1 text-sm text-gray-500">Register to get started</p>
+        </div>
 
         @if($errors->any())
-            <div class="error">
+            <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 @foreach($errors->all() as $error)
                     <p>{{ $error }}</p>
                 @endforeach
             </div>
         @endif
 
-        <form method="POST" action="{{ route('register') }}">
+        <form method="POST" action="{{ route('register') }}" class="space-y-5">
             @csrf
 
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name"
-                   value="{{ old('name') }}" required>
+            <div>
+                <label for="name" class="mb-2 block text-sm font-medium text-gray-700">
+                    Full Name
+                </label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ old('name') }}"
+                    required
+                    class="w-full rounded-md border border-gray-300 px-4 py-2.5 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                    placeholder="Enter your full name"
+                >
+            </div>
 
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email"
-                   value="{{ old('email') }}" required>
+            <div>
+                <label for="email" class="mb-2 block text-sm font-medium text-gray-700">
+                    Email Address
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    required
+                    class="w-full rounded-md border border-gray-300 px-4 py-2.5 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                    placeholder="Enter your email"
+                >
+            </div>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
+            <div>
+                <label for="password" class="mb-2 block text-sm font-medium text-gray-700">
+                    Password
+                </label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    class="w-full rounded-md border border-gray-300 px-4 py-2.5 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                    placeholder="Create a password"
+                >
+            </div>
 
-            <label for="password_confirmation">Confirm Password</label>
-            <input type="password" id="password_confirmation"
-                   name="password_confirmation" required>
+            <div>
+                <label for="password_confirmation" class="mb-2 block text-sm font-medium text-gray-700">
+                    Confirm Password
+                </label>
+                <input
+                    type="password"
+                    id="password_confirmation"
+                    name="password_confirmation"
+                    required
+                    class="w-full rounded-md border border-gray-300 px-4 py-2.5 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                    placeholder="Confirm your password"
+                >
+            </div>
 
-            <button type="submit">Register</button>
+            <button
+                type="submit"
+                class="w-full rounded-md bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300"
+            >
+                Register
+            </button>
         </form>
 
-        <p style="text-align:center;">
+        <p class="mt-6 text-center text-sm text-gray-600">
             Already have an account?
-            <a href="{{ route('login') }}">Login here</a>
+            <a href="{{ route('login') }}" class="font-medium text-blue-600 hover:underline">
+                Login here
+            </a>
         </p>
+
     </div>
+
 </body>
 </html>

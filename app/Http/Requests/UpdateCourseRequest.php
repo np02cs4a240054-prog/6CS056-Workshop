@@ -15,12 +15,12 @@ class UpdateCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'        => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'duration'    => 'required',
-            'fee'         => 'required|numeric',
-            'difficulty'  => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
-            'is_active'   => 'boolean',
+            'duration' => 'required|integer|min:1',
+            'fee' => 'required|numeric|min:0|max:99999999.99',
+            'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
+            'is_active' => 'boolean',
         ];
     }
 }

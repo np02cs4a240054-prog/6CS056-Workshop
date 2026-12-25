@@ -1,57 +1,96 @@
+
 @extends('layouts.app')
 
 @section('title', 'Edit Course')
 
 @section('content')
-    <h1>Edit Course</h1>
 
-    @include('partials.errors')
+<div class="mx-auto max-w-3xl">
 
-    <form action="{{ route('courses.update', $course) }}" method="POST">
-        @csrf
-        @method('PUT')
+    <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">Edit Course</h1>
+        <p class="mt-2 text-sm text-gray-500">
+            Update the course information using the form below.
+        </p>
+    </div>
 
-        <label>Course Name</label>
-        <input type="text" name="name"
-               value="{{ old('name', $course->name) }}">
-        <br><br>
+    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-        <label>Description</label>
-        <textarea name="description">{{ old('description', $course->description) }}</textarea>
-        <br><br>
+        <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
+            <h2 class="text-lg font-semibold text-gray-700">
+                Course Information
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+                Make the necessary changes to the course details.
+            </p>
+        </div>
 
-        <label>Duration (weeks)</label>
-        <input type="number" name="duration"
-               value="{{ old('duration', $course->duration) }}">
-        <br><br>
+        <div class="p-6">
 
-        <label>Fee</label>
-        <input type="number" step="0.01" name="fee"
-               value="{{ old('fee', $course->fee) }}">
-        <br><br>
+            <form action="{{ route('courses.update', $course) }}" method="POST" class="space-y-5">
+                @csrf
+                @method('PUT')
 
-        <label>Difficulty</label>
-        <select name="difficulty">
-            @foreach(['Easy', 'Medium', 'Hard'] as $level)
-                <option value="{{ $level }}"
-                    {{ old('difficulty', $course->difficulty) == $level ? 'selected' : '' }}>
-                    {{ $level }}
-                </option>
-            @endforeach
-        </select>
-        <br><br>
+                <x-form-input
+                    label="Course Name"
+                    name="name"
+                    :value="$course->name"
+                    required
+                />
 
-        <input type="hidden" name="is_active" value="0">
+                <x-form-textarea
+                    label="Description"
+                    name="description"
+                    rows="4"
+                    :value="$course->description"
+                />
 
-        <label>
-            <input type="checkbox" name="is_active" value="1"
-                {{ old('is_active', $course->is_active) ? 'checked' : '' }}>
-            Active
-        </label>
+                <x-form-input
+                    label="Duration"
+                    name="duration"
+                    type="number"
+                    :value="$course->duration"
+                    min="1"
+                    required
+                />
 
-        <br><br>
+                <x-form-input
+                    label="Fee"
+                    name="fee"
+                    type="number"
+                    :value="$course->fee"
+                    min="0"
+                    max="99999999.99"
+                    step="0.01"
+                    required
+                />
 
-        <button type="submit">Update Course</button>
-        <a href="{{ route('courses.index') }}">Cancel</a>
-    </form>
+                <x-form-select
+                    label="Difficulty"
+                    name="difficulty"
+                    required
+                >
+                    <option value="">Select Difficulty</option>
+                    <option value="Easy" {{ old('difficulty', $course->difficulty) == 'Easy' ? 'selected' : '' }}>Easy</option>
+                    <option value="Medium" {{ old('difficulty', $course->difficulty) == 'Medium' ? 'selected' : '' }}>Medium</option>
+                    <option value="Hard" {{ old('difficulty', $course->difficulty) == 'Hard' ? 'selected' : '' }}>Hard</option>
+                </x-form-select>
+
+                <div class="flex flex-wrap gap-3 border-t border-gray-200 pt-5">
+                    <button type="submit"
+                        class="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700">
+                        Update Course
+                    </button>
+
+                    <a href="{{ route('courses.index') }}"
+                        class="rounded-lg border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 transition hover:bg-gray-100">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
 @endsection

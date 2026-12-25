@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,67 +7,86 @@
     <title>Training Institute Management System</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-gray-100">
 
-    <header class="flex justify-between items-center p-6 bg-white shadow">
-        <h1 class="text-xl font-bold">
-            Training Institute Management System
-        </h1>
+<body class="min-h-screen flex flex-col bg-gray-100 text-gray-800">
 
-        <nav class="flex items-center gap-4">
-            @auth
-                <a href="{{ route('courses.index') }}"
-                   class="text-blue-600">
-                    Courses
-                </a>
+    <!-- Navigation Bar -->
+    <header class="bg-gray-800 text-white px-6 py-4 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
 
-                <a href="{{ route('students.index') }}"
-                   class="text-blue-600">
-                    Students
-                </a>
+            <a href="{{ url('/') }}" class="text-lg font-bold">
+                Training Institute Management System
+            </a>
 
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit"
-                            class="bg-red-600 text-white px-4 py-2 rounded">
-                        Logout
-                    </button>
-                </form>
-            @else
-                <a href="{{ route('login') }}"
-                   class="text-blue-600">
-                    Login
-                </a>
+            <nav class="flex items-center gap-4">
 
-                <a href="{{ route('register') }}"
-                   class="bg-blue-600 text-white px-4 py-2 rounded">
-                    Register
-                </a>
-            @endauth
-        </nav>
+                @auth
+                    <a href="{{ route('students.index') }}"
+                       class="text-gray-200 hover:text-blue-300">
+                        Students
+                    </a>
+
+                    <a href="{{ route('courses.index') }}"
+                       class="text-gray-200 hover:text-blue-300">
+                        Courses
+                    </a>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit"
+                            class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md">
+                            Logout
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}"
+                       class="text-gray-200 hover:text-blue-300">
+                        Login
+                    </a>
+
+                    <a href="{{ route('register') }}"
+                       class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">
+                        Register
+                    </a>
+                @endauth
+
+            </nav>
+        </div>
     </header>
 
-    <main class="text-center mt-24 px-6">
-        <h2 class="text-3xl font-bold mb-4">
-            Welcome to Training Institute Management System
-        </h2>
+    <!-- Welcome Section -->
+    <main class="flex-1 flex items-start justify-center px-6 pt-20">
 
-        <p class="text-gray-600 mb-6">
-            Manage students and courses efficiently.
-        </p>
+        <div class="text-center max-w-3xl">
 
-        @auth
-            <a href="{{ route('courses.index') }}"
-               class="bg-blue-600 text-white px-6 py-3 rounded">
-                Go to Courses
-            </a>
-        @else
-            <a href="{{ route('login') }}"
-               class="bg-blue-600 text-white px-6 py-3 rounded">
-                Login to Continue
-            </a>
-        @endauth
+            <h1 class="text-3xl font-bold text-gray-800 mb-5">
+                Welcome to Training Institute Management System
+            </h1>
+
+            <p class="text-lg text-gray-600 mb-8">
+                Manage students and courses efficiently.
+            </p>
+
+            @auth
+                <a href="{{ route('courses.index') }}"
+                   class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md shadow">
+                    Go to Courses
+                </a>
+            @else
+                <a href="{{ route('login') }}"
+                   class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md shadow">
+                    Login to Continue
+                </a>
+            @endauth
+
+        </div>
     </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-white py-4 text-center text-sm text-gray-500">
+        &copy; {{ date('Y') }} Training Institute Management System.
+        All rights reserved.
+    </footer>
 
 </body>
 </html>

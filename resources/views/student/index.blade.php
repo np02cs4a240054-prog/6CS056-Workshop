@@ -1,65 +1,89 @@
+
 @extends('layouts.app')
 
 @section('title', 'Students')
 
 @section('content')
 
-    <h1>Students</h1>
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h1 class="text-2xl font-bold text-gray-800">Students</h1>
+
+        <a href="{{ route('students.create') }}"
+           class="inline-block rounded-md bg-blue-600 px-4 py-2 text-center text-white hover:bg-blue-700">
+            Create New Student
+        </a>
+    </div>
 
     @include('partials.errors')
 
-    <a href="{{ route('students.create') }}">Create New Student</a>
+    <!-- Search -->
+    <div class="mb-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
 
-    <br><br>
+        <label for="student-search" class="mb-2 block font-medium text-gray-700">
+            Search Students
+        </label>
 
-    <!-- Search input -->
-    <label for="student-search">Search Students:</label>
+        <div class="flex flex-col gap-3 sm:flex-row">
+            <input
+                type="text"
+                id="student-search"
+                placeholder="Search by name or email"
+                class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+            >
 
-    <input
-        type="text"
-        id="student-search"
-        placeholder="Search by name or email"
-    >
+            <button type="button" id="clear-search"
+                    class="rounded-md bg-gray-200 px-4 py-2 text-gray-700 hover:bg-gray-300">
+                Clear Search
+            </button>
+        </div>
+    </div>
 
-    <button type="button" id="clear-search">Clear Search</button>
-
-    <br><br>
-
-    <div id="student-error" style="color:red;" role="alert"></div>
+    <div id="student-error"
+         class="mb-4 text-sm text-red-600"
+         role="alert"></div>
 
     <!-- Students table -->
-    <table border="1" cellpadding="10" width="100%">
+    <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Address</th>
-                <th>Date of Birth</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <table class="w-full min-w-[900px] text-left text-sm">
 
-        <tbody id="student-results">
-            <!-- Student records are loaded using Fetch API -->
-        </tbody>
+            <thead class="bg-gray-100 text-gray-700">
+                <tr>
+                    <th class="border-b px-4 py-3 font-semibold">ID</th>
+                    <th class="border-b px-4 py-3 font-semibold">Name</th>
+                    <th class="border-b px-4 py-3 font-semibold">Email</th>
+                    <th class="border-b px-4 py-3 font-semibold">Phone</th>
+                    <th class="border-b px-4 py-3 font-semibold">Address</th>
+                    <th class="border-b px-4 py-3 font-semibold">Date of Birth</th>
+                    <th class="border-b px-4 py-3 font-semibold">Actions</th>
+                </tr>
+            </thead>
 
-    </table>
+            <tbody id="student-results" class="text-gray-700">
+                <!-- Student records are loaded using Fetch API -->
+            </tbody>
 
-    <br>
+        </table>
+    </div>
 
-    <!-- Pagination controls -->
-    <button type="button" id="previous-page" disabled>
-        Previous
-    </button>
+    <!-- Pagination -->
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-4">
 
-    <span id="page-info">Page 1 of 1</span>
+        <button type="button" id="previous-page" disabled
+                class="rounded-md bg-gray-200 px-4 py-2 text-gray-700 hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50">
+            Previous
+        </button>
 
-    <button type="button" id="next-page" disabled>
-        Next
-    </button>
+        <span id="page-info" class="text-sm font-medium text-gray-700">
+            Page 1 of 1
+        </span>
+
+        <button type="button" id="next-page" disabled
+                class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+            Next
+        </button>
+
+    </div>
 
     <script>
         const searchInput = document.getElementById('student-search');
@@ -82,7 +106,6 @@
         // Fetch student data from Laravel
         async function loadStudents(page = 1) {
 
-            // Cancel previous request
             if (controller) {
                 controller.abort();
             }
@@ -142,6 +165,7 @@
 
                 cell.colSpan = 7;
                 cell.textContent = 'No students found.';
+                cell.className = 'px-4 py-4 text-center text-gray-500';
 
                 row.appendChild(cell);
                 studentResults.appendChild(row);
@@ -152,6 +176,12 @@
             students.forEach(student => {
 
                 const row = document.createElement('tr');
+                row.className = 'border-b border-gray-200 hover:bg-gray-50';
+
+                // Format date of birth
+                const formattedDate = student.date_of_birth
+                    ? student.date_of_birth.substring(0, 10)
+                    : '';
 
                 const values = [
                     student.id,
@@ -159,7 +189,7 @@
                     student.email,
                     student.phone,
                     student.address,
-                    student.date_of_birth
+                    formattedDate
                 ];
 
                 values.forEach(value => {
@@ -167,25 +197,29 @@
                     const cell = document.createElement('td');
 
                     cell.textContent = value ?? '';
+                    cell.className = 'px-4 py-3 whitespace-nowrap';
 
                     row.appendChild(cell);
                 });
 
                 // Action column
                 const actionCell = document.createElement('td');
+                actionCell.className = 'px-4 py-3 whitespace-nowrap';
 
                 const viewLink = document.createElement('a');
                 viewLink.href = `/students/${student.id}`;
                 viewLink.textContent = 'View';
+                viewLink.className = 'text-blue-600 hover:underline';
 
                 const editLink = document.createElement('a');
                 editLink.href = `/students/${student.id}/edit`;
                 editLink.textContent = 'Edit';
+                editLink.className = 'text-green-600 hover:underline';
 
                 const deleteForm = document.createElement('form');
                 deleteForm.action = `/students/${student.id}`;
                 deleteForm.method = 'POST';
-                deleteForm.style.display = 'inline';
+                deleteForm.className = 'inline';
 
                 deleteForm.addEventListener('submit', function(event) {
                     if (!confirm('Are you sure you want to delete this student?')) {
@@ -206,6 +240,7 @@
                 const deleteButton = document.createElement('button');
                 deleteButton.type = 'submit';
                 deleteButton.textContent = 'Delete';
+                deleteButton.className = 'text-red-600 hover:underline cursor-pointer';
 
                 deleteForm.append(token, method, deleteButton);
 
@@ -218,7 +253,6 @@
                 );
 
                 row.appendChild(actionCell);
-
                 studentResults.appendChild(row);
             });
         }
